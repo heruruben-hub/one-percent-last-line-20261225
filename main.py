@@ -16,6 +16,8 @@ def main() -> None:
         raise ValueError("line must be 1-159 characters")
     if LINE != LINE.strip() or "\n" in LINE or "\r" in LINE:
         raise ValueError("line must be a single line without surrounding whitespace")
+    if any(ord(char) < 32 or ord(char) == 127 for char in LINE):
+        raise ValueError("line must not contain tab or other control characters")
     if (LINE.startswith('"') and LINE.endswith('"')) or (
         LINE.startswith("'") and LINE.endswith("'")
     ):

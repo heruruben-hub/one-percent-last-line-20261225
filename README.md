@@ -18,3 +18,10 @@ An optional first argument overrides the output path for local testing:
 ```sh
 python3 -P -s main.py /tmp/one-percent-out.txt
 ```
+
+## Validation
+
+Before writing, the program checks that the line is 1–159 characters, is a
+single line without surrounding whitespace, contains no tab or other control
+characters, and is not wrapped in quotes. The output file contains exactly
+that one line followed by a newline.
